@@ -32,6 +32,29 @@ void printListNode(ListNode * head)
 // the linked list must end with NULL
 ListNode * createList(int valn)
 {
+  ListNode * head = malloc(sizeof(ListNode));
+  if (head == NULL) {
+    return NULL;
+  }
+  head->value = 0;
+  head->next = NULL;
+
+  ListNode * tail = head;
+
+  for (int i = 1; i < valn; i++) {
+    ListNode * newNode = malloc(sizeof(ListNode));
+    if (newNode != NULL) {
+      newNode->value = i;
+      newNode->next = NULL;
+    } else {
+      return NULL;
+    }
+    
+    tail->next = newNode;
+
+    tail = newNode;    
+  }
+  return head;
 }
 #endif
 
@@ -46,12 +69,46 @@ ListNode * createList(int valn)
 // print the values of the nodes to be deleted
 void eliminate(ListNode * head, int valk)
 {
+  ListNode * current = head;
+  
+  while (head != NULL && head->next != NULL) {
+
+    for (int i = 1; i < valk; i++) {
+      if (current->next != NULL) {
+        current = current->next;
+      } else {
+        current = head;
+      }
+    }
+  
+    ListNode * nextNode;
+    if (current->next != NULL) {
+      nextNode = current->next;
+    } else {
+      nextNode = head;
+    }
 #ifdef DEBUG
   // this #ifdef ... #endif should be inside the condition *BEFORE* a
   // node' value is printed and it is deleted
-  ListNode * todelete = p;
-  printListNode (todelete); 
+  printListNode (current); 
 #endif
+
+    printf("%d\n", current->value);
+
+    ListNode * todelete = current;
+
+    head = deleteNode(head, todelete);
+
+    if (nextNode == todelete) {
+      current = head;
+    } else {
+      current = nextNode;
+    }
+  }
+  if (head != NULL) {
+    printf("%d\n", head->value);
+    free(head);
+  }
 }
 #endif
 
@@ -71,7 +128,30 @@ void eliminate(ListNode * head, int valk)
 // the head). If this occurs, return the second node of the list.
 ListNode * deleteNode(ListNode * head, ListNode * todelete)
 {
+  if (head == NULL) {
+    return NULL;
+  }
+  if (todelete == NULL) {
+    return head;
+  }
+  if (todelete == head){
+    head = head->next;
+    free(todelete);
+    return head;
+  }
+
+  ListNode * prev = head;
+  ListNode * current = head->next;
+
+  while (current != todelete) {
+    prev = current;
+    current = current->next;
+  }
+  prev->next = todelete->next;
+  free(todelete);
+  return head;
 }
+
 #endif
 
 

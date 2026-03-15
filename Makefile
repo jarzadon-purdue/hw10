@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wshadow -Wvla -Werror -g -DDEBUG
+CFLAGS = -Wall -Wshadow -Wvla -Werror -g -DDEBUG -DTEST_CREATELIST -DTEST_ELIMINATE -DTEST_DELETENODE
 EXEC = hw10
 OBJS = hw10.o main.o
 
@@ -16,11 +16,11 @@ main.o: main.c
 
 test: $(EXEC)
 	./$(EXEC) 6 3 > output1
-	diff output1 testcases/output_n6_k3
+	diff output1 testcases/expected1
 	./$(EXEC) 4 6 > output2
-	diff output2 testcases/output_n4_k6
+	diff output2 testcases/expected2
 	./$(EXEC) 25 7 > output3
-	diff output3 testcases/output_n25_k7
+	diff output3 testcases/expected3
 
 clean:
 	rm -f $(EXEC) $(OBJS) output1 output2 output3
